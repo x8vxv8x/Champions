@@ -14,6 +14,11 @@ public class AffixRobust extends Affix {
 
     @Override
     public void onInitialSpawn(EntityLiving entity, Champion cap) {
-        AffixAttributes.boost(entity, getIdentifier(), SharedMonsterAttributes.MAX_HEALTH, 1);
+        AffixAttributes.add(entity, getIdentifier(), SharedMonsterAttributes.MAX_HEALTH, 1);
+    }
+
+    @Override
+    public void onRemoved(EntityLiving entity, Champion cap) {
+        AffixAttributes.remove(entity, getIdentifier(), SharedMonsterAttributes.MAX_HEALTH);
     }
 }

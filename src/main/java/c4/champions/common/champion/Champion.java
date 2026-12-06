@@ -258,6 +258,12 @@ public class Champion {
         return newAmount;
     }
 
+    public void afterDamageCalculated(EntityLiving entity, DamageSource source, float amount) {
+        for (AffixInstance affix : affixView) {
+            affix.getAffix().afterDamageCalculated(entity, this, source, amount);
+        }
+    }
+
     public float onHealed(EntityLiving entity, float amount) {
         float newAmount = amount;
 

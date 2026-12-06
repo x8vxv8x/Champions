@@ -4,20 +4,15 @@ import c4.champions.common.affix.Affix;
 import c4.champions.common.affix.AffixCategory;
 import c4.champions.common.affix.AffixState;
 import c4.champions.common.champion.Champion;
-import c4.champions.common.champion.ChampionCapability;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
-import net.minecraftforge.fml.common.eventhandler.EventPriority;
 
 public class AffixFrequency extends Affix {
 
     public AffixFrequency() {
         super("frequency", AffixCategory.DEFENSE);
-        MinecraftForge.EVENT_BUS.register(this);
     }
 
     @Override
@@ -27,13 +22,10 @@ public class AffixFrequency extends Affix {
         return current * (100 - 9 * cap.<Frequency>getState(this).layers(entity.world.getTotalWorldTime())) / 100;
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void afterDamage(LivingDamageEvent event) {
-        if (event.getEntity().world.isRemote || event.getAmount() <= 0) return;
-        Champion champion = ChampionCapability.get(event.getEntity());
-        if (champion == null) return;
+    @Override
+    public void afterDamageCalculated(EntityLiving entity, Champion champion, DamageSource source, float amount) {
         Frequency frequency = champion.getState(this);
-        if (frequency != null) frequency.hit(event.getEntity().world.getTotalWorldTime());
+        if (frequency != null) frequency.hit(entity.world.getTotalWorldTime());
     }
 
     static final class Frequency implements AffixState {

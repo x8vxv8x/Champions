@@ -121,13 +121,11 @@ public final class ChampionService {
         if (rank.getTier() <= 0) {
             return;
         }
-        champion.setAffixes(affixes == null || affixes.isEmpty() ? generateAffixes(rank, living) : Sets.newHashSet(affixes));
+        Set<String> selected = affixes == null || affixes.isEmpty() ? generateAffixes(rank, living) : Sets.newHashSet(affixes);
         champion.setName(randomName());
         rank.applyGrowth(living);
 
-        for (AffixInstance affix : champion.getAffixes()) {
-            affix.getAffix().onInitialSpawn(living, champion);
-        }
+        setAffixes(living, champion, selected);
     }
 
     public static boolean setTier(EntityLiving living, int tier) {
@@ -141,7 +139,7 @@ public final class ChampionService {
         champion.setRank(rank);
 
         if (rank.getTier() <= 0) {
-            champion.setAffixes(Sets.newHashSet());
+            setAffixes(living, champion, Sets.newHashSet());
             champion.setName("");
         } else if (champion.getName() == null || champion.getName().isEmpty()) {
             champion.setName(randomName());
@@ -290,6 +288,11 @@ public final class ChampionService {
 
     private static void setAffixes(EntityLiving living, Champion champion, Set<String> identifiers) {
         Set<String> oldAffixes = champion.getAffixIds();
+        for (AffixInstance instance : champion.getAffixes()) {
+            if (!identifiers.contains(instance.getIdentifier())) {
+                instance.getAffix().onRemoved(living, champion);
+            }
+        }
         champion.setAffixes(identifiers);
 
         for (String identifier : identifiers) {
