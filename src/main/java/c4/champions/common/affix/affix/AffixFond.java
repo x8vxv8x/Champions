@@ -18,7 +18,7 @@ public class AffixFond extends Affix {
     @Override
     public void onAttacked(EntityLiving entity, Champion cap, DamageSource source, float amount, LivingAttackEvent event) {
         Entity attacker = source.getTrueSource();
-        if (attacker instanceof EntityPlayer && entity.getDistanceSq(attacker) > 256) {
+        if (attacker instanceof EntityPlayer && entity.getDistanceSq(attacker) > 64) {
             event.setCanceled(true);
         }
     }
