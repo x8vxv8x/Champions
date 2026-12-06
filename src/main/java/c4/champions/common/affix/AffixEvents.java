@@ -20,6 +20,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 public class AffixEvents {
 
+
     @SubscribeEvent
     public void onLivingJoinWorld(EntityJoinWorldEvent evt) {
         Champion chp = ChampionCapability.get(evt.getEntity());

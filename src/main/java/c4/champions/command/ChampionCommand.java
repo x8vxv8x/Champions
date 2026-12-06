@@ -1,6 +1,7 @@
 package c4.champions.command;
 
 import c4.champions.Champions;
+import c4.champions.common.affix.AffixCompatibility;
 import c4.champions.common.affix.AffixRegistry;
 import c4.champions.common.rank.Rank;
 import c4.champions.common.rank.RankManager;
@@ -49,6 +50,11 @@ final class ChampionCommand {
         for (int i = start; i < args.length; i++) {
             if (AffixRegistry.getAffix(args[i]) == null) {
                 throw new CommandException(Champions.MODID + ".commands.spawnchampion.affixError", args[i]);
+            }
+            if (affixes.contains(args[i])) continue;
+            String conflict = AffixCompatibility.firstConflict(AffixRegistry.getAffix(args[i]), affixes);
+            if (conflict != null) {
+                throw new CommandException(Champions.MODID + ".commands.affixConflict", args[i], conflict);
             }
             affixes.add(args[i]);
         }

@@ -18,10 +18,22 @@ champions.affix.lively=活力
 champions.affix.plagued=瘟疫
 champions.affix.reality=现实
 champions.affix.adaptable=适应
+champions.affix.robust=茁壮
+champions.affix.armored=重装
+champions.affix.white_shield=白盾
+champions.affix.field=立场
+champions.affix.black_shield=黑盾
+champions.affix.fond=喜欢
+champions.affix.averse=讨厌
+champions.affix.composure=定力
+champions.affix.memory=记忆
+champions.affix.frequency=高频
+champions.affix.diffusion=扩散
 champions.affix.scrapper=重击
 champions.affix.knockback=泰坦
 champions.affix.shadow=暗影
 champions.affix.dispel=驱散
+champions.affix.fire_eater=食火
 
 
 #################
@@ -290,6 +302,7 @@ champions.commands.spawnchampion.usage=/spawnchampion <实体> <等级> [词缀]
 champions.commands.spawnchampion.entityError=%s不是一个有效的生物
 champions.commands.spawnchampion.tierError=%s不是一个有效的等级
 champions.commands.spawnchampion.affixError=%s不是一个有效的词缀名称
+champions.commands.affixConflict=词条 %s 与 %s 不能共存。
 champions.commands.spawnchampion.success=已经在%s生成战士
 
 champions.commands.spawnchampionat.usage=/spawnchampionat <x> <y> <z> <实体> <等级> [词缀]……

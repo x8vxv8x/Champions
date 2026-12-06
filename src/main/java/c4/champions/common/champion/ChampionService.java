@@ -3,6 +3,7 @@ package c4.champions.common.champion;
 import c4.champions.Champions;
 import c4.champions.common.affix.Affix;
 import c4.champions.common.affix.AffixCategory;
+import c4.champions.common.affix.AffixCompatibility;
 import c4.champions.common.affix.AffixInstance;
 import c4.champions.common.affix.AffixRegistry;
 import c4.champions.common.affix.filter.AffixFilterManager;
@@ -107,7 +108,7 @@ public final class ChampionService {
     public static void apply(EntityLiving living, Rank rank, @Nullable Set<String> affixes) {
         Champion champion = ChampionCapability.get(living);
 
-        if (champion == null || rank == null) {
+        if (champion == null || rank == null || (affixes != null && validAffixes(affixes) == null)) {
             return;
         }
         champion.setRank(rank);
@@ -167,6 +168,7 @@ public final class ChampionService {
             return false;
         }
         if (!champion.hasAffix(identifier)) {
+            if (AffixCompatibility.firstConflict(affix, champion.getAffixIds()) != null) return false;
             champion.addAffix(identifier);
             affix.onInitialSpawn(living, champion);
             ChampionSync.full(living);
@@ -273,13 +275,16 @@ public final class ChampionService {
         }
 
         for (String identifier : identifiers) {
-            if (AffixRegistry.getAffix(identifier) == null) {
+            Affix affix = AffixRegistry.getAffix(identifier);
+            if (affixes.contains(identifier)) continue;
+            if (affix == null || AffixCompatibility.firstConflict(affix, affixes) != null) {
                 return null;
             }
             affixes.add(identifier);
         }
         return affixes;
     }
+
 
     private static void setAffixes(EntityLiving living, Champion champion, Set<String> identifiers) {
         Set<String> oldAffixes = champion.getAffixIds();
@@ -374,20 +379,7 @@ public final class ChampionService {
                                            Affix affix, EntityLiving entity, int tier, boolean preset) {
         Set<String> available = availableByCategory.get(affix.getCategory());
 
-        if (available == null || !available.remove(affix.getIdentifier())) {
-            return false;
-        }
-        if (!preset && (!affix.canApply(entity) || !AffixFilterManager.isValidAffix(affix, entity, tier))) {
-            return false;
-        }
-
-        for (String id : selected) {
-            if (!affix.isCompatibleWith(AffixRegistry.getAffix(id))) {
-                return false;
-            }
-        }
-        selected.add(affix.getIdentifier());
-        return true;
+        return available != null && addAffixIfValid(selected, available, affix, entity, tier, preset);
     }
 
     private static boolean addAffixIfValid(Set<String> selected, Set<String> available,
@@ -399,10 +391,8 @@ public final class ChampionService {
             return false;
         }
 
-        for (String id : selected) {
-            if (!affix.isCompatibleWith(AffixRegistry.getAffix(id))) {
-                return false;
-            }
+        if (AffixCompatibility.firstConflict(affix, selected) != null) {
+            return false;
         }
         selected.add(affix.getIdentifier());
         return true;
