@@ -427,6 +427,12 @@ public class ConfigHandler {
                 " Note that tier spawn chances are cumulative, so increasing lower tier spawns will naturally increase higher tier spawns.")
         @RequiresMcRestart
         public String[] spawnModifiers = new String[]{};
+
+        @Name("Area Difficulty Tier Caps")
+        @Comment("Natural spawn caps: inclusive upper area difficulty;maximum tier. Example: 50;2 caps difficulty at or below 50 at tier 2. " +
+                "The smallest upper bound at or above the area difficulty wins. No matching bound means unlimited; tier 0 disables champions.")
+        @RequiresMcRestart
+        public String[] areaDifficultyTierCaps = new String[]{};
     }
 
     public enum PermissionMode {

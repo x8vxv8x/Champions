@@ -59,12 +59,16 @@ public final class ChampionService {
         ImmutableSortedMap<Integer, Rank> ranks = RankManager.getRanks();
         int finalTier = 0;
         int firstTier = ranks.firstKey();
-        float chance = chance(entity, firstTier);
+        double difficulty = Loader.isModLoaded("scalinghealth") && ChampionDifficulty.usesAreaDifficulty()
+                ? ScalingHealthAPI.getAreaDifficulty(entity.world, entity.getPosition()) : 0;
+        int cap = ChampionDifficulty.getTierCap(difficulty);
+        if (cap < firstTier) return RankManager.getEmptyRank();
+        float chance = chance(difficulty, firstTier);
         Tuple<Integer, Integer> curated = ChampionRules.curatedTier(entity);
 
         if (curated != null) {
             if (curated.getFirst() > 0) {
-                finalTier = curated.getFirst();
+                finalTier = ranks.floorKey(Math.min(cap, curated.getFirst()));
 
                 if (curated.getSecond() == 0) {
                     return ranks.get(finalTier);
@@ -82,7 +86,7 @@ public final class ChampionService {
 
         if (finalTier > 0) {
             for (Integer tier : ranks.keySet().tailSet(finalTier, false)) {
-                if (rand.nextFloat() >= chance(entity, tier)) {
+                if (tier > cap || rand.nextFloat() >= chance(difficulty, tier)) {
                     break;
                 }
                 if (Champions.isGameStagesLoaded && !ChampionStages.isValidTier(tier, entity)) {
@@ -250,13 +254,10 @@ public final class ChampionService {
         return result;
     }
 
-    private static float chance(EntityLiving entity, int tier) {
+    private static float chance(double difficulty, int tier) {
         float chance = RankManager.getRanks().get(tier).getChance();
 
-        if (Loader.isModLoaded("scalinghealth")) {
-            chance += (float)(ChampionDifficulty.getSpawnModifier(tier) *
-                    ScalingHealthAPI.getAreaDifficulty(entity.world, entity.getPosition()));
-        }
+        chance += (float)(ChampionDifficulty.getSpawnModifier(tier) * difficulty);
         return chance;
     }
 
