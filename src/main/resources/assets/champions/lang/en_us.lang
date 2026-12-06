@@ -18,10 +18,22 @@ champions.affix.lively=Lively
 champions.affix.plagued=Plagued
 champions.affix.reality=Reality
 champions.affix.adaptable=Adaptable
+champions.affix.robust=Robust
+champions.affix.armored=Armored
+champions.affix.white_shield=White Shield
+champions.affix.field=Force Field
+champions.affix.black_shield=Black Shield
+champions.affix.fond=Fond
+champions.affix.averse=Averse
+champions.affix.composure=Composure
+champions.affix.memory=Memory
+champions.affix.frequency=High Frequency
+champions.affix.diffusion=Diffusion
 champions.affix.scrapper=Scrapper
 champions.affix.knockback=Knockback
 champions.affix.shadow=Shadow
 champions.affix.dispel=Dispel
+champions.affix.fire_eater=FireEater
 
 #################
 #    Effects    #
@@ -291,6 +303,7 @@ champions.commands.spawnchampion.usage=/spawnchampion <entity> <tier> [affixes].
 champions.commands.spawnchampion.entityError=%s is not a valid entity
 champions.commands.spawnchampion.tierError=%s is not a valid tier
 champions.commands.spawnchampion.affixError=%s is not a valid affix identifier
+champions.commands.affixConflict=Affixes %s and %s cannot coexist.
 champions.commands.spawnchampion.success=Spawned champion mob at %s
 
 champions.commands.spawnchampionat.usage=/spawnchampionat <x> <y> <z> <entity> <tier> [affixes]...

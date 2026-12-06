@@ -1,12 +1,22 @@
 package c4.champions.common.affix;
 
 import c4.champions.common.affix.affix.*;
-import c4.champions.common.affix.Affix;
 
 public class Affixes {
 
     public static void registerAffixes() {
         register(
+                new AffixRobust(),
+                new AffixArmored(),
+                new AffixWhiteShield(),
+                new AffixField(),
+                new AffixBlackShield(),
+                new AffixFond(),
+                new AffixAverse(),
+                new AffixComposure(),
+                new AffixMemory(),
+                new AffixFrequency(),
+                new AffixDiffusion(),
                 new AffixMolten(),
                 new AffixShielding(),
                 new AffixReflecting(),
@@ -26,6 +36,7 @@ public class Affixes {
                 new AffixShadow(),
                 new AffixDispel(),
                 new AffixCinder());
+                new AffixFireEater();
     }
 
     private static void register(Affix... affixes) {

@@ -13,12 +13,13 @@ public class AffixReality extends Affix {
         super("reality", AffixCategory.DEFENSE);
     }
 
+
     @Override
     public float onHurt(EntityLiving entity, Champion cap, DamageSource source, float amount, float newAmount,
                         LivingHurtEvent evt) {
         if (source.isMagicDamage()) {
-            return newAmount * 0.05F;
+            return newAmount * 0.5F;
         }
-        return newAmount * 2.0F;
+        return newAmount * 1.2F;
     }
 }
