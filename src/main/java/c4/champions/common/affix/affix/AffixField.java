@@ -2,7 +2,6 @@ package c4.champions.common.affix.affix;
 
 import c4.champions.common.affix.Affix;
 import c4.champions.common.affix.AffixCategory;
-import c4.champions.common.affix.AffixGroup;
 import c4.champions.common.champion.Champion;
 import c4.champions.common.champion.ChampionCapability;
 import java.util.ArrayList;
@@ -19,11 +18,6 @@ public class AffixField extends Affix {
     public AffixField() {
         super("field", AffixCategory.DEFENSE);
         MinecraftForge.EVENT_BUS.register(this);
-    }
-
-    @Override
-    public AffixGroup getExclusiveGroup() {
-        return AffixGroup.SHIELD;
     }
 
     @Override

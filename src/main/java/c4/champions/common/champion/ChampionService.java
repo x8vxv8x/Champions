@@ -46,6 +46,7 @@ public final class ChampionService {
     }
 
     public static void parseConfigs() {
+        AffixCompatibility.loadGroups(ConfigHandler.affix.exclusiveGroups);
         Potion potion = Potion.getPotionFromResourceLocation(ConfigHandler.affix.plagued.infectPotion);
 
         if (potion != null) {

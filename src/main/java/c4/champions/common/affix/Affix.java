@@ -91,10 +91,6 @@ public abstract class Affix {
         return true;
     }
 
-    public AffixGroup getExclusiveGroup() {
-        return AffixGroup.NONE;
-    }
-
     public boolean isCompatibleWith(Affix affix) {
         return affix != this;
     }
