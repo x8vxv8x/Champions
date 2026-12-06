@@ -48,6 +48,10 @@ public abstract class Affix {
 
     }
 
+    public void onRemoved(EntityLiving entity, Champion cap) {}
+
+    public void afterDamageCalculated(EntityLiving entity, Champion cap, DamageSource source, float amount) {}
+
     public void onSpawn(EntityLiving entity, Champion cap) {
 
     }

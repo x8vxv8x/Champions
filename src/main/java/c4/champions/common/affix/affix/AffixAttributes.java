@@ -10,11 +10,28 @@ import net.minecraft.entity.ai.attributes.IAttributeInstance;
 
 final class AffixAttributes {
     static void boost(EntityLiving entity, String id, IAttribute attribute, double amount) {
-        IAttributeInstance instance = entity.getEntityAttribute(attribute);
-        UUID uuid = UUID.nameUUIDFromBytes(("champions:" + id + ":" + attribute.getName()).getBytes(StandardCharsets.UTF_8));
-        if (entity.world.isRemote || instance == null || instance.getModifier(uuid) != null) return;
         float ratio = entity.getHealth() / entity.getMaxHealth();
+        if (add(entity, id, attribute, amount) && attribute == SharedMonsterAttributes.MAX_HEALTH) {
+            entity.setHealth(entity.getMaxHealth() * ratio);
+        }
+    }
+
+    private static UUID modifierId(String id, IAttribute attribute) {
+        return UUID.nameUUIDFromBytes(("champions:" + id + ":" + attribute.getName()).getBytes(StandardCharsets.UTF_8));
+    }
+
+    static boolean add(EntityLiving entity, String id, IAttribute attribute, double amount) {
+        IAttributeInstance instance = entity.getEntityAttribute(attribute);
+        UUID uuid = modifierId(id, attribute);
+        if (entity.world.isRemote || instance == null || instance.getModifier(uuid) != null) return false;
         instance.applyModifier(new AttributeModifier(uuid, id, amount, 2));
-        if (attribute == SharedMonsterAttributes.MAX_HEALTH) entity.setHealth(entity.getMaxHealth() * ratio);
+        return true;
+    }
+
+    static void remove(EntityLiving entity, String id, IAttribute attribute) {
+        IAttributeInstance instance = entity.getEntityAttribute(attribute);
+        if (entity.world.isRemote || instance == null) return;
+        AttributeModifier modifier = instance.getModifier(modifierId(id, attribute));
+        if (modifier != null) instance.removeModifier(modifier);
     }
 }

@@ -17,8 +17,18 @@ import net.minecraftforge.event.entity.living.LivingHealEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.living.LivingKnockBackEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.eventhandler.EventPriority;
 
 public class AffixEvents {
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void afterDamageCalculated(LivingDamageEvent event) {
+        if (event.getEntity().world.isRemote || event.getAmount() <= 0) return;
+        Champion champion = ChampionCapability.get(event.getEntityLiving());
+        if (champion != null) {
+            champion.afterDamageCalculated((EntityLiving) event.getEntityLiving(), event.getSource(), event.getAmount());
+        }
+    }
 
 
     @SubscribeEvent
