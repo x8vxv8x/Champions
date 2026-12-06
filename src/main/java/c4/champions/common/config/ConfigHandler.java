@@ -108,6 +108,11 @@ public class ConfigHandler {
 
     public static class Affix {
 
+        @Name("Exclusive Affix Groups")
+        @Comment("One group per line: comma-separated registered affix IDs (including CraftTweaker affixes). Any two IDs on the same line conflict. Remove a line to remove its rule. Restart after editing.")
+        @RequiresMcRestart
+        public String[] exclusiveGroups = {"white_shield,field,black_shield", "fond,averse"};
+
         @Name("Maximum Ability Range")
         @Comment("Set the maximum distance that mobs can use their targeted abilities from, 0 to disable")
         public int abilityRange = 0;

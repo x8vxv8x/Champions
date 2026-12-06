@@ -2,7 +2,6 @@ package c4.champions.common.affix.affix;
 
 import c4.champions.common.affix.Affix;
 import c4.champions.common.affix.AffixCategory;
-import c4.champions.common.affix.AffixGroup;
 import c4.champions.common.champion.Champion;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
@@ -13,11 +12,6 @@ public class AffixWhiteShield extends Affix {
 
     public AffixWhiteShield() {
         super("white_shield", AffixCategory.DEFENSE);
-    }
-
-    @Override
-    public AffixGroup getExclusiveGroup() {
-        return AffixGroup.SHIELD;
     }
 
     @Override
