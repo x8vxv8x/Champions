@@ -31,7 +31,7 @@ public class AffixFrequency extends Affix {
     static final class Frequency implements AffixState {
         int count;
         long start;
-        int layers(long now) { return (int)Math.max(0L, count - Math.max(0L, now - start) / 20); }
+        int layers(long now) { return (int)Math.max(0L, count - (Math.max(0L, now - start) / 20) * 2); }
         void hit(long now) {
             int remaining = layers(now);
             start = remaining == 0 ? now : now - Math.max(0L, now - start) % 20;
