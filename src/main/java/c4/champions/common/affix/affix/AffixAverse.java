@@ -24,7 +24,7 @@ public class AffixAverse extends Affix {
     @Override
     public void onAttacked(EntityLiving entity, Champion cap, DamageSource source, float amount, LivingAttackEvent event) {
         Entity attacker = source.getTrueSource();
-        if (attacker instanceof EntityPlayer && entity.getDistanceSq(attacker) <= 16) {
+        if (attacker instanceof EntityPlayer && entity.getDistanceSq(attacker) <= 9) {
             event.setCanceled(true);
         }
     }
