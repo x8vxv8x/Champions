@@ -63,7 +63,10 @@ public class EventHandlerCommon {
     public void livingDrops(LivingDropsEvent evt) {
         EntityLivingBase entity = evt.getEntityLiving();
 
-        if (!entity.world.getGameRules().getBoolean("doMobLoot") || (!ConfigHandler.lootFake && evt.getSource().getTrueSource() instanceof FakePlayer)) {
+        DamageSource source = evt.getSource();
+        Entity killer = source == null ? null : source.getTrueSource();
+        boolean realPlayerKill = killer instanceof EntityPlayer && !(killer instanceof FakePlayer);
+        if (!entity.world.getGameRules().getBoolean("doMobLoot") || (!ConfigHandler.lootNonPlayer && !realPlayerKill)) {
             return;
         }
 
@@ -76,11 +79,10 @@ public class EventHandlerCommon {
                 if (ConfigHandler.lootSource != ConfigHandler.LootSource.CONFIG) {
                     WorldServer world = (WorldServer) entity.world;
                     LootTable table = world.getLootTableManager().getLootTableFromLocation(CHAMPION_LOOT);
-                    DamageSource source = evt.getSource();
-                    LootContext.Builder builder = new LootContext.Builder(world).withDamageSource(evt.getSource()).withLootedEntity(entity);
+                    LootContext.Builder builder = new LootContext.Builder(world).withDamageSource(source).withLootedEntity(entity);
 
-                    if (source.getTrueSource() instanceof EntityPlayer) {
-                        EntityPlayer player = (EntityPlayer) source.getTrueSource();
+                    if (killer instanceof EntityPlayer) {
+                        EntityPlayer player = (EntityPlayer) killer;
                         builder.withPlayer(player).withLuck(player.getLuck());
                     }
                     LootContext ctx = builder.build();
