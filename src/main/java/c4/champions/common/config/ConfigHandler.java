@@ -70,9 +70,9 @@ public class ConfigHandler {
     @Comment("Sets whether to scale loot drop amount to tier number if LootSource.CONFIG is active")
     public static boolean lootScaling = false;
 
-    @Name("Loot Drops From Fake Players")
-    @Comment("True if fake players can cause champion loot drops, otherwise false")
-    public static boolean lootFake = true;
+    @Name("Loot Drops From Non-Player Kills")
+    @Comment("Allow champion loot from fake players, other entities, and environmental damage. Disable to require a real player kill.")
+    public static boolean lootNonPlayer = true;
 
     @Name("Additional Champion Names")
     @Comment("Additional names that will be added to the pool of names given to champions")
